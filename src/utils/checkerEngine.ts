@@ -595,7 +595,7 @@ export async function validateFile(file: File): Promise<ValidationResult> {
             result.preset_info = displayColorLabel
                 ? matched.name.replace(/^(\d+dpi)/, `$1 ${displayColorLabel}`)
                 : matched.name;
-            if (matched.name.includes("A4") || matched.name.includes("B4")) {
+            if (matched.name.includes("B4") || matched.name.includes("A4仕上がり") || matched.name.includes("A4+")) {
                 addMessage("WARN", "用紙サイズ注意: A4本用またはB4原稿用紙の規格です。B5同人誌として印刷・入稿される場合は、書き出し時や入稿指定で「B5サイズ（約71%）に縮小」されているか必ずご確認ください");
             }
         }
