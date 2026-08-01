@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
+// Universal base path for both Electron (file://) and GitHub Pages (/shurabadoujin/)
 export default defineConfig({
   plugins: [react()],
-  // GitHub Pages: https://takaisen.github.io/shurabadoujin/
-  base: process.env.NODE_ENV === 'production' ? '/shurabadoujin/' : './'
+  base: './'
 })
+
