@@ -1,0 +1,143 @@
+/* Photoshop / CLIP STUDIO Light Theme (Default Main) */
+:root {
+  --bg-color: #f3f3f3;
+  --panel-bg: #ffffff;
+  --panel-header-bg: #e8e8e8;
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: #d0d0d0;
+  --text-primary: #1e1e1e;
+  --text-secondary: #555555;
+  --text-muted: #777777;
+  --accent-color: #0066cc;
+  --accent-hover: #0055aa;
+  --accent-focus: #004499;
+  --error-color: #d32f2f;
+  --warn-color: #b78103;
+  --info-color: #0288d1;
+  --success-color: #2e7d32;
+  --table-header-bg: #e8e8e8;
+  --table-hover-bg: #f0f4f8;
+  --dropzone-bg: #fafafa;
+  --dropzone-border: #cccccc;
+  --button-bg: #e0e0e0;
+  --button-border: #cccccc;
+  --button-hover: #d0d0d0;
+  --scrollbar-track: #f3f3f3;
+  --scrollbar-thumb: #cccccc;
+}
+
+/* Photoshop / CLIP STUDIO Dark Theme (Sub Option) */
+[data-theme="dark"] {
+  --bg-color: #1e1e1e;
+  --panel-bg: #252526;
+  --panel-header-bg: #2d2d2d;
+  --glass-bg: rgba(37, 37, 38, 0.95);
+  --glass-border: #3c3c3c;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #999999;
+  --accent-color: #0e639c;
+  --accent-hover: #1177bb;
+  --accent-focus: #007acc;
+  --error-color: #f14c4c;
+  --warn-color: #ffd000;
+  --info-color: #3794ff;
+  --success-color: #23d18b;
+  --table-header-bg: #2d2d2d;
+  --table-hover-bg: #2a2d2e;
+  --dropzone-bg: #1b1b1b;
+  --dropzone-border: #444444;
+  --button-bg: #333333;
+  --button-border: #454545;
+  --button-hover: #444444;
+  --scrollbar-track: #1e1e1e;
+  --scrollbar-thumb: #424242;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Photoshop / CLIP STUDIO Workstation Panel Style */
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.glass-button {
+  background: var(--button-bg);
+  border: 1px solid var(--button-border);
+  color: var(--text-primary);
+  padding: 0.5rem 1.25rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.glass-button:hover {
+  background: var(--button-hover);
+}
+
+.glass-button.active {
+  background: var(--accent-color);
+  border-color: var(--accent-focus);
+  color: #ffffff;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 5px;
+  border: 2px solid var(--scrollbar-track);
+}

@@ -1,0 +1,59 @@
+{
+  "name": "doujinwebtools",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "dist:exe": "tsc -b && vite build && electron-builder --win"
+  },
+  "dependencies": {
+    "@types/utif": "^3.0.6",
+    "ag-psd": "^31.0.2",
+    "jszip": "^3.10.1",
+    "pica": "^10.0.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "utif": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/pica": "^9.0.5",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "electron": "^34.3.0",
+    "electron-builder": "^25.1.8",
+    "oxlint": "^1.75.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.0"
+  },
+  "build": {
+    "appId": "com.doujinwebtools.app",
+    "productName": "同人原稿一発ツール",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "main.cjs"
+    ],
+    "win": {
+      "target": [
+        "dir",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "同人原稿一発ツール"
+    }
+  }
+}
