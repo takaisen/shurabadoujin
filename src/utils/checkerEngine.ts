@@ -13,6 +13,10 @@ const PRESETS_350DPI_SINGLE: PresetList = [
     ["B5+3mm 塗り足し", [2591, 3624]],
     ["B5+5mm 塗り足し", [2646, 3679]],
     ["A4用紙 (B5本文用・トンボ付き原稿)", [2894, 4093]],
+    ["A4ピッタリ (仕上がり)", [2894, 4093]],
+    ["A4+3mm 塗り足し", [2965, 4164]],
+    ["A4+5mm 塗り足し", [3020, 4219]],
+    ["B4原稿用紙 (A4本文用・トンボ付き原稿)", [3541, 5016]],
 ];
 
 const PRESETS_350DPI_SPREAD: PresetList = [
@@ -24,6 +28,7 @@ const PRESETS_350DPI_SPREAD: PresetList = [
     ["B5見開き+5mm (ノド片側1つ+外周)", [5223, 3679]],
     ["B5見開き+5mm (ノド両側2つ+外周 / ノド削りなし)", [5292, 3679]],
     ["A4見開き/A3用紙 (B5見開き用・トンボ付き原稿)", [5787, 4093]],
+    ["B4見開き原稿用紙 (A4見開き・トンボ付き原稿)", [7087, 5016]],
 ];
 
 // --- 600DPI グループ ---
@@ -32,6 +37,10 @@ const PRESETS_600DPI_SINGLE: PresetList = [
     ["B5+3mm 塗り足し", [4441, 6213]],
     ["B5+5mm 塗り足し", [4535, 6307]],
     ["A4用紙 (B5本文用・トンボ付き原稿)", [4961, 7016]],
+    ["A4ピッタリ (仕上がり)", [4961, 7016]],
+    ["A4+3mm 塗り足し", [5079, 7142]],
+    ["A4+5mm 塗り足し", [5173, 7236]],
+    ["B4原稿用紙 (A4本文用・トンボ付き原稿)", [6071, 8598]],
 ];
 
 const PRESETS_600DPI_SPREAD: PresetList = [
@@ -43,6 +52,7 @@ const PRESETS_600DPI_SPREAD: PresetList = [
     ["B5見開き+5mm (ノド片側1つ+外周)", [8952, 6307]],
     ["B5見開き+5mm (ノド両側2つ+外周 / ノド削りなし)", [9070, 6307]],
     ["A4見開き/A3用紙 (B5見開き用・トンボ付き原稿)", [9921, 7016]],
+    ["B4見開き原稿用紙 (A4見開き・トンボ付き原稿)", [12142, 8598]],
 ];
 
 // ミリメートル単位の標準用紙規格寸法 (mm)
@@ -51,6 +61,10 @@ const PRESET_MM_SIZES: PresetList = [
     ["B5+3mm 塗り足し", [188.0, 263.0]],
     ["B5+5mm 塗り足し", [192.0, 267.0]],
     ["A4用紙 (B5本文用・トンボ付き原稿)", [210.0, 297.0]],
+    ["A4ピッタリ (仕上がり)", [210.0, 297.0]],
+    ["A4+3mm 塗り足し", [216.0, 303.0]],
+    ["A4+5mm 塗り足し", [220.0, 307.0]],
+    ["B4原稿用紙 (A4本文用・トンボ付き原稿)", [257.0, 364.0]],
     ["B5見開きピッタリ (塗り足しなし)", [364.0, 257.0]],
     ["B5見開き+3mm (外周のみ)", [370.0, 263.0]],
     ["B5見開き+3mm (ノド片側1つ+外周)", [373.0, 263.0]],
@@ -59,6 +73,7 @@ const PRESET_MM_SIZES: PresetList = [
     ["B5見開き+5mm (ノド片側1つ+外周)", [379.0, 267.0]],
     ["B5見開き+5mm (ノド両側2つ+外周)", [384.0, 267.0]],
     ["A4見開き/A3用紙 (B5見開き用・トンボ付き原稿)", [420.0, 297.0]],
+    ["B4見開き原稿用紙 (A4見開き・トンボ付き原稿)", [514.0, 364.0]],
 ];
 
 export type ValidationMessage = {
@@ -112,6 +127,7 @@ export function matchPresetSize(w: number, h: number): { dpi: number; name: stri
     const currentSize: [number, number] = [w, h];
 
     if (!isLandscape) {
+        // 縦長画像: 単ページ規格とのみ一致判定
         for (const [name, target] of PRESETS_600DPI_SINGLE) {
             if (isWithinTolerance(currentSize, target)) return { dpi: 600, name: `600dpi ${name}` };
         }
@@ -119,28 +135,12 @@ export function matchPresetSize(w: number, h: number): { dpi: number; name: stri
             if (isWithinTolerance(currentSize, target)) return { dpi: 350, name: `350dpi ${name}` };
         }
     } else {
+        // 横長画像: 見開き規格とのみ一致判定
         for (const [name, target] of PRESETS_600DPI_SPREAD) {
             if (isWithinTolerance(currentSize, target)) return { dpi: 600, name: `600dpi ${name}` };
         }
         for (const [name, target] of PRESETS_350DPI_SPREAD) {
             if (isWithinTolerance(currentSize, target)) return { dpi: 350, name: `350dpi ${name}` };
-        }
-    }
-
-    const reversedSize: [number, number] = [h, w];
-    if (isLandscape) {
-        for (const [name, target] of PRESETS_600DPI_SINGLE) {
-            if (isWithinTolerance(reversedSize, target)) return { dpi: 600, name: `600dpi ${name} (横長)` };
-        }
-        for (const [name, target] of PRESETS_350DPI_SINGLE) {
-            if (isWithinTolerance(reversedSize, target)) return { dpi: 350, name: `350dpi ${name} (横長)` };
-        }
-    } else {
-        for (const [name, target] of PRESETS_600DPI_SPREAD) {
-            if (isWithinTolerance(reversedSize, target)) return { dpi: 600, name: `600dpi ${name} (縦長)` };
-        }
-        for (const [name, target] of PRESETS_350DPI_SPREAD) {
-            if (isWithinTolerance(reversedSize, target)) return { dpi: 350, name: `350dpi ${name} (縦長)` };
         }
     }
 
@@ -148,22 +148,50 @@ export function matchPresetSize(w: number, h: number): { dpi: number; name: stri
 }
 
 export function guessNonstandardPreset(w: number, h: number): string | null {
+    // 1. 定型Web/画面表示サイズ (Full HD, 4K, HD等) の誤差0判定
+    const displaySizes = [1080, 1920, 1280, 720, 2160, 3840, 2560, 1440, 1024, 768];
+    if (displaySizes.includes(w) || displaySizes.includes(h)) {
+        return `Full HDや4K等の『Web・画面表示用サイズ』(BOOTHやSNS等の告知・サンプル用画像が混ざっている可能性があります)`;
+    }
+
+    // 2. ピクセル数に区切りの良い数値(100で割り切れる)が含まれている誤差0判定
+    if (w % 100 === 0 || h % 100 === 0) {
+        return `区切りの良い数値『${w}×${h}px』(新規作成時に「ミリメートル指定」ではなく「ピクセル指定」でキャンバスを作成された可能性があります)`;
+    }
+
+    // 3. 片方の寸法(幅または高さ)だけが主要プリセット規格(規定値 または 規定値+1px)と一致している場合のトリミングズレ検知
+    const allPresets = [...PRESETS_600DPI_SINGLE, ...PRESETS_350DPI_SINGLE, ...PRESETS_600DPI_SPREAD, ...PRESETS_350DPI_SPREAD];
+    for (const [name, [targetW, targetH]] of allPresets) {
+        const matchW = (w === targetW || w === targetW + 1);
+        const matchH = (h === targetH || h === targetH + 1);
+
+        if (matchW && !matchH) {
+            const diffH = h - targetH;
+            const diffText = diffH > 0 ? `${diffH}px大きい` : `${Math.abs(diffH)}px小さい`;
+            return `横幅[${w}px]は『${name}』と一致していますが、高さ[${h}px]が規定値[${targetH}px]より${diffText}です(キャンバスサイズの拡張やトリミングズレをご確認ください)`;
+        }
+        if (matchH && !matchW) {
+            const diffW = w - targetW;
+            const diffText = diffW > 0 ? `${diffW}px大きい` : `${Math.abs(diffW)}px小さい`;
+            return `高さ[${h}px]は『${name}』と一致していますが、横幅[${w}px]が規定値[${targetW}px]より${diffText}です(キャンバスサイズの拡張やトリミングズレをご確認ください)`;
+        }
+    }
+
+    // 4. 上記の確実な特徴に当てはまらない場合のみ、用紙寸法との曖昧DPI照合
     let bestMatch: string | null = null;
     let minDiff = 999.0;
+    const isImageLandscape = w > h;
 
     for (const [name, [mmW, mmH]] of PRESET_MM_SIZES) {
-        const isImageLandscape = w > h;
         const isPresetLandscape = mmW > mmH;
-        let mmWCheck = mmW;
-        let mmHCheck = mmH;
-
+        
+        // 縦長画像なら単ページ規格(mmW < mmH)のみ、横長なら見開き規格(mmW > mmH)のみと推測照合
         if (isImageLandscape !== isPresetLandscape) {
-            mmWCheck = mmH;
-            mmHCheck = mmW;
+            continue;
         }
 
-        const dpiW = (w * 25.4) / mmWCheck;
-        const dpiH = (h * 25.4) / mmHCheck;
+        const dpiW = (w * 25.4) / mmW;
+        const dpiH = (h * 25.4) / mmH;
 
         if (Math.abs(dpiW - dpiH) <= 5.0) {
             const avgDpi = (dpiW + dpiH) / 2.0;
@@ -179,13 +207,14 @@ export function guessNonstandardPreset(w: number, h: number): string | null {
                         let note = "";
                         if (candDpi === 72) note = "Web表示用【72dpi】";
                         else if (candDpi === 96) note = "画面表示用【96dpi】";
-                        else note = `【${candDpi}dpi】`;
-                        bestMatch = `『${name}』を ${note}`;
+                        else note = `低解像度【${candDpi}dpi】`;
+                        bestMatch = `推測: おそらく『${name}』を ${note} で作成された原稿です。印刷すると粗くなるため高解像度での再作成が必要です`;
                     }
                 }
             }
         }
     }
+
     return bestMatch;
 }
 
@@ -421,11 +450,12 @@ export async function validateFile(file: File): Promise<ValidationResult> {
                 // 未統合レイヤーチェック
                 const layers = psd.children || [];
                 if (layers.length > 1) {
-                    addMessage("WARN", `PSD未統合注意: レイヤーが${layers.length}枚存在します`);
+                    addMessage("WARN", `PSD未統合注意: レイヤーが${layers.length}枚存在します (印刷所入稿時は背景統合推奨)`);
                 } else if (layers.length === 1) {
-                    const name = (layers[0].name || "").toLowerCase();
+                    const rawName = layers[0].name || "";
+                    const name = rawName.toLowerCase();
                     if (name !== "背景" && name !== "background") {
-                        addMessage("WARN", `PSD未統合注意: レイヤー名が '${layers[0].name}' です（「背景」ではありません）`);
+                        addMessage("WARN", `未統合注意: 1レイヤーですが『背景』化されていません（レイヤー名: '${rawName}'）。多くの印刷所では『背景統合』が必須指定されているため、入稿トラブル防止のため背景統合して書き出すことをおすすめします`);
                     }
                 }
 
@@ -557,7 +587,7 @@ export async function validateFile(file: File): Promise<ValidationResult> {
 
         if (!matched) {
             const guessed = guessNonstandardPreset(w, h);
-            const guessMsg = guessed ? ` (※推測: おそらく${guessed}で作成された原稿です。印刷すると粗くなるため高解像度での再作成が必要です)` : "";
+            const guessMsg = guessed ? ` (※${guessed})` : "";
             addMessage("ERROR", `サイズ規格外: ${w}x${h} px は規定のB5/A4(350/600dpi)サイズ一覧に合致しません${guessMsg}`);
             result.preset_info = "規定外サイズ";
         } else {
@@ -565,6 +595,9 @@ export async function validateFile(file: File): Promise<ValidationResult> {
             result.preset_info = displayColorLabel
                 ? matched.name.replace(/^(\d+dpi)/, `$1 ${displayColorLabel}`)
                 : matched.name;
+            if (matched.name.includes("A4") || matched.name.includes("B4")) {
+                addMessage("WARN", "用紙サイズ注意: A4本用またはB4原稿用紙の規格です。B5同人誌として印刷・入稿される場合は、書き出し時や入稿指定で「B5サイズ（約71%）に縮小」されているか必ずご確認ください");
+            }
         }
 
         // DPIと色彩に基づく警告

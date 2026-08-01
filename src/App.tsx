@@ -84,6 +84,15 @@ function App() {
               💻 ダウンロード版 (.exe) のご案内
             </button>
           )}
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSc4I3ZCMaHopQqdPhVpQwvowIBzJ8tEGZZiRnObMBnq3ms1Qg/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.feedbackBtn}
+            title="ご意見・ご感想・不具合報告フォームを開きます"
+          >
+            ✉️ ご意見・ご感想
+          </a>
           <button className={styles.themeToggleBtn} onClick={toggleTheme}>
             {theme === 'light' ? '🌙 ダークテーマ' : '☀️ ライトテーマ'}
           </button>
