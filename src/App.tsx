@@ -213,12 +213,12 @@ function App() {
               {/* 先頭：最新版ダウンロードボタン */}
               <div style={{ textAlign: 'center', margin: '0.4rem 0' }}>
                 <a 
-                  href="https://github.com/takaisen/shurabadoujin/releases/latest" 
+                  href="https://github.com/takaisen/shurabadoujin/releases/download/v1.0.0/DoujinTools_v1.0_win-x64.zip" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className={styles.downloadMainBtn}
                 >
-                  📥 最新版のダウンロード (Windows用 .exe)
+                  📥 最新版を直接ダウンロード (DoujinTools_v1.0_win-x64.zip)
                 </a>
               </div>
 
