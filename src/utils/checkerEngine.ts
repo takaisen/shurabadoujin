@@ -74,6 +74,7 @@ export type ValidationResult = {
     messages: ValidationMessage[];
     error: string | null;
     previewUrl?: string;
+    colorMode?: 'color' | 'color-gray' | 'color-binary' | 'grayscale' | 'binary' | 'cmyk';
 };
 
 function isWithinTolerance(size1: [number, number], size2: [number, number], tol = TOLERANCE) {
@@ -543,7 +544,17 @@ export async function validateFile(file: File): Promise<ValidationResult> {
 
         const matched = matchPresetSize(w, h);
         let estDpi: number | null = null;
-        
+
+        // RGBファイルだが中身がグレー／2値かどうかを判定
+        const isRgbLike = colorModeLabel === 'RGB' || colorModeLabel === 'CMYK';
+        const contentIsGray   = isRgbLike && pixelData != null && !pixelData.hasColor && !pixelData.pureBilevel;
+        const contentIsBinary = isRgbLike && pixelData != null && !pixelData.hasColor && pixelData.pureBilevel;
+
+        // preset_info 用のラベル（規格判定欄に表示）
+        let displayColorLabel = colorModeLabel;
+        if (contentIsGray)   displayColorLabel = `${colorModeLabel}(中身グレー)`;
+        if (contentIsBinary) displayColorLabel = `${colorModeLabel}(中身２値)`;
+
         if (!matched) {
             const guessed = guessNonstandardPreset(w, h);
             const guessMsg = guessed ? ` (※推測: おそらく${guessed}で作成された原稿です。印刷すると粗くなるため高解像度での再作成が必要です)` : "";
@@ -551,8 +562,8 @@ export async function validateFile(file: File): Promise<ValidationResult> {
             result.preset_info = "規定外サイズ";
         } else {
             estDpi = matched.dpi;
-            result.preset_info = colorModeLabel 
-                ? matched.name.replace(/^(\d+dpi)/, `$1 ${colorModeLabel}`)
+            result.preset_info = displayColorLabel
+                ? matched.name.replace(/^(\d+dpi)/, `$1 ${displayColorLabel}`)
                 : matched.name;
         }
 
@@ -588,6 +599,14 @@ export async function validateFile(file: File): Promise<ValidationResult> {
         if (result.messages.length === 0) {
             addMessage("OK", "OK!: 原稿規格を満たしています！");
         }
+
+        // colorMode フィールドをセット（プレビュー背景色の選択に使用）
+        if (contentIsGray)                          result.colorMode = 'color-gray';
+        else if (contentIsBinary)                   result.colorMode = 'color-binary';
+        else if (colorModeLabel === 'CMYK')         result.colorMode = 'cmyk';
+        else if (colorModeLabel === 'グレースケール') result.colorMode = 'grayscale';
+        else if (colorModeLabel === 'モノクロ2階調') result.colorMode = 'binary';
+        else                                        result.colorMode = 'color';
 
         return result;
     } catch (e: any) {

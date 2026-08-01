@@ -366,6 +366,29 @@ export const LintChecker: React.FC = () => {
             {/* 簡易閲覧 プレビューモーダル */}
             {previewTarget && (() => {
                 const isCmykPreview = previewTarget.preset_info.includes('CMYK') || previewTarget.messages.some(m => m.text.includes('CMYK'));
+
+                // カラーモード別のプレビュー背景色
+                // カラー: Photoshop/Clip Studioと同様のダークグレー
+                // グレスケール: 青みがかったグレー（白との区別が明確）
+                // 2値(モノクロ): 少し暖色系の藍グレー
+                // CMYK: カラーと同じダークグレー
+                const canvasBg = (() => {
+                    const mode = previewTarget.colorMode;
+                    if (mode === 'grayscale' || mode === 'color-gray')   return '#3a3d50';   // 青みがかったグレー
+                    if (mode === 'binary'    || mode === 'color-binary') return '#3d3a50';   // 藍紫みのグレー
+                    return '#3a3a3a';                                                        // カラー/CMYK: ニュートラルダークグレー
+                })();
+
+                const canvasLabel = (() => {
+                    const mode = previewTarget.colorMode;
+                    if (mode === 'color-gray')   return 'カラーデータ・グレー原稿';
+                    if (mode === 'color-binary') return 'カラーデータ・２値原稿';
+                    if (mode === 'grayscale')    return 'グレースケール原稿';
+                    if (mode === 'binary')       return 'モノクロ２値原稿';
+                    if (mode === 'cmyk')         return 'CMYKカラー原稿';
+                    return 'カラー(RGB)原稿';
+                })();
+
                 return (
                     <div className={styles.previewOverlay} onClick={() => setPreviewTarget(null)}>
                         <div className={styles.previewModal} onClick={e => e.stopPropagation()}>
@@ -375,31 +398,39 @@ export const LintChecker: React.FC = () => {
                                     <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 400 }}>
                                         — {previewTarget.filename}
                                     </span>
+                                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 400, background: 'var(--button-bg)', border: '1px solid var(--glass-border)', borderRadius: '4px', padding: '0.1rem 0.4rem' }}>
+                                        {canvasLabel}
+                                    </span>
                                 </div>
                                 <button className={styles.closeBtn} onClick={() => setPreviewTarget(null)}>✕</button>
                             </div>
                             <div className={styles.previewBody}>
                                 {previewTarget.previewUrl ? (
-                                    <div className={styles.previewImageWrapper}>
-                                        <img 
-                                            src={previewTarget.previewUrl} 
-                                            alt={previewTarget.filename} 
-                                            className={styles.previewImage} 
+                                    <div
+                                        className={styles.previewCanvasArea}
+                                        style={{ background: canvasBg }}
+                                    >
+                                        <img
+                                            src={previewTarget.previewUrl}
+                                            alt={previewTarget.filename}
+                                            className={styles.previewImage}
                                         />
                                     </div>
                                 ) : (
                                     <div style={{ padding: '2rem', color: 'var(--text-secondary)' }}>プレビュー画像を作成できませんでした</div>
                                 )}
-                                {isCmykPreview && (
-                                    <div className={styles.previewCmykNotice}>
-                                        ⚠️ <b>CMYK表示について:</b> ブラウザ表示用に分光補正を適用してRGB表示しています。仕様上、お使いの環境や印刷結果と色味が若干異なって見える場合があります。
+                                <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem 1.25rem' }}>
+                                    {isCmykPreview && (
+                                        <div className={styles.previewCmykNotice}>
+                                            ⚠️ <b>CMYK表示について:</b> ブラウザ表示用に分光補正を適用してRGB表示しています。仕様上、お使いの環境や印刷結果と色味が若干異なって見える場合があります。
+                                        </div>
+                                    )}
+                                    <div className={styles.previewMetaInfo}>
+                                        <div><b>ファイル名:</b> {previewTarget.filename}</div>
+                                        <div><b>画像サイズ:</b> {previewTarget.size[0]} × {previewTarget.size[1]} px</div>
+                                        <div><b>規格判定:</b> {previewTarget.preset_info}</div>
+                                        <div><b>総合ステータス:</b> <span className={`${styles.statusBadge} ${styles[`status-${previewTarget.status}`]}`}>{previewTarget.status}</span></div>
                                     </div>
-                                )}
-                                <div className={styles.previewMetaInfo}>
-                                    <div><b>ファイル名:</b> {previewTarget.filename}</div>
-                                    <div><b>画像サイズ:</b> {previewTarget.size[0]} × {previewTarget.size[1]} px</div>
-                                    <div><b>規格判定:</b> {previewTarget.preset_info}</div>
-                                    <div><b>総合ステータス:</b> <span className={`${styles.statusBadge} ${styles[`status-${previewTarget.status}`]}`}>{previewTarget.status}</span></div>
                                 </div>
                             </div>
                         </div>

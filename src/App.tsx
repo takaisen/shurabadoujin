@@ -204,7 +204,7 @@ function App() {
               {/* 先頭：最新版ダウンロードボタン */}
               <div style={{ textAlign: 'center', margin: '0.4rem 0' }}>
                 <a 
-                  href="https://github.com/your-repo/doujinwebtools/releases/latest" 
+                  href="https://github.com/takaisen/shurabadoujin/releases/latest" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className={styles.downloadMainBtn}
