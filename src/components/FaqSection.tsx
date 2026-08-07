@@ -282,9 +282,86 @@ export const FaqSection: React.FC = () => {
                 </div>
             </div>
 
-            {/* 4. ツール3：画像サイズ＆形式一発変換 (汎用) */}
+            {/* 4. ツール3：同人JPG超速PDF化 */}
             <div className={styles.categoryGroup}>
-                <h4 className={styles.categoryTitle}>📏 ツール3：画像サイズ＆形式一発変換 (汎用) について</h4>
+                <h4 className={styles.categoryTitle}>📕 ツール3：同人JPG超速PDF化 について</h4>
+                <div className={styles.faqList}>
+                    <details className={styles.faqItem} open={allOpen}>
+                        <summary className={styles.summary}>
+                            <span className={styles.qBadge}>Q</span>
+                            <span className={styles.questionText}>なぜ電子書籍ビューアで開いたときに「右開き・見開き」で表示されるのですか？</span>
+                            <span className={styles.chevron}>▼</span>
+                        </summary>
+                        <div className={styles.answer}>
+                            <span className={styles.aBadge}>A</span>
+                            <div className={styles.answerContent}>
+                                本ツールは作成するPDF内部に初期表示メタデータ（<b>`右開き Direction: R2L`</b> および <b>`表紙付き見開き PageLayout: TwoPageRight`</b>）を自動埋め込みしています。Acrobat ReaderやSideBooks等の主要ビューアで開いた瞬間に、手動設定なしで紙の本と同じ開き方で表示されます。
+                            </div>
+                        </div>
+                    </details>
+
+                    <details className={styles.faqItem} open={allOpen}>
+                        <summary className={styles.summary}>
+                            <span className={styles.qBadge}>Q</span>
+                            <span className={styles.questionText}>「表紙の裏(2P目)に白紙を挿入」「裏表紙のすぐ手前に白紙を挿入」トグルは何のためにありますか？</span>
+                            <span className={styles.chevron}>▼</span>
+                        </summary>
+                        <div className={styles.answer}>
+                            <span className={styles.aBadge}>A</span>
+                            <div className={styles.answerContent}>
+                                電子書籍ビューアで見開き表示した際、本文の左右が1ページ分ズレて漫画の見開きコマ割りが崩壊する事故を防止するためです。表紙（1P目）の裏に白紙（表2遊び紙）を補完し、最後の裏表紙の直前にも白紙（表3遊び紙）を挟むことで、<b>紙の本と完全に同じ左右見開き配置</b>を実現できます。
+                            </div>
+                        </div>
+                    </details>
+
+                    <details className={styles.faqItem} open={allOpen}>
+                        <summary className={styles.summary}>
+                            <span className={styles.qBadge}>Q</span>
+                            <span className={styles.questionText}>元のJPG画像が画質劣化したり再圧縮されたりしませんか？</span>
+                            <span className={styles.chevron}>▼</span>
+                        </summary>
+                        <div className={styles.answer}>
+                            <span className={styles.aBadge}>A</span>
+                            <div className={styles.answerContent}>
+                                入力されたJPG画像がすでに指定サイズ（2160px等）以下であれば、画像データのデコードや再圧縮を一切行わず、<b>元のファイルデータのまま無劣化（100%同クオリティ）でPDF内にダイレクト埋め込み</b>されます。画質が落ちる心配はありません。
+                            </div>
+                        </div>
+                    </details>
+
+                    <details className={styles.faqItem} open={allOpen}>
+                        <summary className={styles.summary}>
+                            <span className={styles.qBadge}>Q</span>
+                            <span className={styles.questionText}>印刷用の原稿（PSDや塗り足し付きデータ）からPDFにしたい場合はどうすればいいですか？</span>
+                            <span className={styles.chevron}>▼</span>
+                        </summary>
+                        <div className={styles.answer}>
+                            <span className={styles.aBadge}>A</span>
+                            <div className={styles.answerContent}>
+                                印刷所用の原稿（PSD等）には不要な塗り足しやノドが含まれています。まず隣のタブの<b>「同人原稿一発Web頒布変換 (B5用)」</b>を使って塗り足しを切ったWeb用JPGフォルダを作成し、そのJPGフォルダを本ツールにドロップしてPDF化することをおすすめします。
+                            </div>
+                        </div>
+                    </details>
+
+                    <details className={styles.faqItem} open={allOpen}>
+                        <summary className={styles.summary}>
+                            <span className={styles.qBadge}>Q</span>
+                            <span className={styles.questionText}>作成したPDFをBOOTHやDLsite等で自家頒布しても問題ありませんか？</span>
+                            <span className={styles.chevron}>▼</span>
+                        </summary>
+                        <div className={styles.answer}>
+                            <span className={styles.aBadge}>A</span>
+                            <div className={styles.answerContent}>
+                                <b>全く問題ありません。</b><br />
+                                権利関係や外部送信・制限等は一切ありません。完成したPDFファイルをBOOTH、DLsite、FANBOX、Ci-en等で電子書籍としてご自由に頒布・配信していただけます。
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            {/* 5. ツール4：画像サイズ＆形式一発変換 (汎用) */}
+            <div className={styles.categoryGroup}>
+                <h4 className={styles.categoryTitle}>📏 ツール4：画像サイズ＆形式一発変換 (汎用) について</h4>
                 <div className={styles.faqList}>
                     <details className={styles.faqItem} open={allOpen}>
                         <summary className={styles.summary}>

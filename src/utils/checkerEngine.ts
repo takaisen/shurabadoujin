@@ -96,7 +96,7 @@ function isWithinTolerance(size1: [number, number], size2: [number, number], tol
     return Math.abs(size1[0] - size2[0]) <= tol && Math.abs(size1[1] - size2[1]) <= tol;
 }
 
-function createPreviewDataUrl(source: HTMLCanvasElement | HTMLImageElement): string {
+export function createPreviewDataUrl(source: HTMLCanvasElement | HTMLImageElement): string {
     try {
         const srcW = source instanceof HTMLCanvasElement ? source.width : source.naturalWidth || source.width;
         const srcH = source instanceof HTMLCanvasElement ? source.height : source.naturalHeight || source.height;
@@ -316,7 +316,7 @@ async function extractPngDpi(file: File): Promise<number | null> {
     return null;
 }
 
-function parsePsdHeaderDirectly(buffer: ArrayBuffer): { width: number; height: number; channels: number; depth: number; colorMode: number } | null {
+export function parsePsdHeaderDirectly(buffer: ArrayBuffer): { width: number; height: number; channels: number; depth: number; colorMode: number } | null {
     try {
         const view = new DataView(buffer);
         if (view.byteLength < 26) return null;

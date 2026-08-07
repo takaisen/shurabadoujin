@@ -333,9 +333,35 @@
   z-index: 2;
 }
 
-/* コンパクトタブ (Q&A用: 横幅・パディング約半分) */
+/* コンパクト・優先度調整用タブ (改行2行レイアウト) */
+.tabMedium {
+  font-size: 0.82rem;
+  padding: 0.4rem 0.75rem;
+  line-height: 1.25;
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  max-width: 140px;
+  opacity: 0.9;
+}
+
+.tabSmall {
+  font-size: 0.80rem;
+  padding: 0.4rem 0.65rem;
+  line-height: 1.25;
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  max-width: 135px;
+  opacity: 0.82;
+}
+
 .tabCompact {
-  padding: 0.8rem 0.9rem;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.85rem;
+  opacity: 0.78;
 }
 
 .content {

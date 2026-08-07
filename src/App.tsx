@@ -3,13 +3,14 @@ import styles from './App.module.css';
 import { LintChecker } from './components/LintChecker';
 import { ImageConverter } from './components/ImageConverter';
 import { SimpleImageResizer } from './components/SimpleImageResizer';
+import { PdfMaker } from './components/PdfMaker';
 import { FaqSection } from './components/FaqSection';
 
-type ToolType = 'lint' | 'convert' | 'resize' | 'qa';
+type ToolType = 'lint' | 'convert' | 'resize' | 'pdf' | 'qa';
 
 function getInitialTool(): ToolType {
   const hash = window.location.hash.replace('#', '').toLowerCase();
-  if (hash === 'convert' || hash === 'resize' || hash === 'lint' || hash === 'qa' || hash === 'faq') {
+  if (hash === 'convert' || hash === 'resize' || hash === 'pdf' || hash === 'lint' || hash === 'qa' || hash === 'faq') {
     return hash === 'faq' ? 'qa' : (hash as ToolType);
   }
   return 'lint';
@@ -113,10 +114,18 @@ function App() {
           同人原稿一発Web頒布変換 (B5用)
         </button>
         <button 
-          className={`${styles.tab} ${activeTool === 'resize' ? styles.active : ''}`}
+          className={`${styles.tab} ${styles.tabMedium} ${activeTool === 'pdf' ? styles.active : ''}`}
+          onClick={() => changeTool('pdf')}
+        >
+          <span>📕 同人JPG超速PDF化</span>
+          <span style={{ fontSize: '0.74rem', fontWeight: 700 }}>（NEW!）</span>
+        </button>
+        <button 
+          className={`${styles.tab} ${styles.tabSmall} ${activeTool === 'resize' ? styles.active : ''}`}
           onClick={() => changeTool('resize')}
         >
-          画像サイズ＆形式一発変換 (汎用)
+          <span>画像サイズ＆形式</span>
+          <span>一発変換 (汎用)</span>
         </button>
         <button 
           className={`${styles.tab} ${styles.tabCompact} ${activeTool === 'qa' ? styles.active : ''}`}
@@ -180,6 +189,26 @@ function App() {
               </div>
             </div>
             <SimpleImageResizer />
+          </div>
+        )}
+        {activeTool === 'pdf' && (
+          <div className="glass-panel" style={{ padding: '1.5rem 2rem' }}>
+            <h2 style={{ marginBottom: '0.5rem' }}>同人JPG超速PDF化</h2>
+            <div style={{ color: 'var(--accent-color)', fontWeight: '600', fontSize: '0.95rem', marginBottom: '0.75rem' }}>
+              BOOTHやDLsite等で自家頒布する電子書籍用PDFをサクッとまとめたい同人各位へ
+            </div>
+            <div style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.6', marginBottom: '1.5rem' }}>
+              <p style={{ margin: '0 0 0.5rem 0' }}>
+                連番画像やフォルダをドラッグ＆ドロップするだけで、自然順ソート・欠番検知・白紙遊び紙自動補完・右開き見開きレイアウトを付与して1本の電子書籍PDFを作成します。
+              </p>
+              <div style={{ background: 'var(--table-hover-bg)', borderLeft: '3px solid var(--accent-color)', padding: '0.6rem 1rem', borderRadius: '4px', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                <div>💡 <b>基本想定</b>: 隣の「同人原稿一発Web頒布変換 (B5用)」等で一括生成したJPGフォルダをそのまま突っ込んでPDFにまとめる作業を想定しています。（※他のソフトで切り出した画像や別サイズでも正常に機能します）</div>
+                <div>✂️ <b>塗り足しのカットについて</b>: 印刷所用の原稿（PSD等）から塗り足しやノドをカットして電子書籍用JPGにしたい場合は、まず「同人原稿一発Web頒布変換 (B5用)」をご利用ください。</div>
+                <div>📖 <b>紙の本と同じ形式</b>: PDF内部に「右開き (R2L)」および「表紙付き見開き (TwoPageRight)」の初期表示メタデータを自動埋め込みするため、ビューアで開いた瞬間に紙の本と同じ開き方で表示されます。</div>
+                <div>🔒 <b>安心</b>: PDF結合・処理は全てお使いの端末（PC・スマホ等）の中で完結します。データが外部へ送信される心配は一切ありません。</div>
+              </div>
+            </div>
+            <PdfMaker />
           </div>
         )}
         {activeTool === 'qa' && (
