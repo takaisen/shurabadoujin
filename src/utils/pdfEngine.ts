@@ -241,9 +241,10 @@ export async function createDoujinPdf(
     // PageLayout: TwoPageRight (表紙1枚、2P目から右・左見開き)
     catalog.set(PDFName.of('PageLayout'), PDFName.of('TwoPageRight'));
 
-    // ViewerPreferences: { Direction: R2L } (右開き・縦書きマンガ)
+    // ViewerPreferences: { Direction: R2L, DisplayDocTitle: true }
     const viewerPrefs = pdfDoc.context.obj({
-        Direction: PDFName.of('R2L')
+        Direction: PDFName.of('R2L'),
+        DisplayDocTitle: true
     });
     catalog.set(PDFName.of('ViewerPreferences'), viewerPrefs);
 

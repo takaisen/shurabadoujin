@@ -275,6 +275,9 @@ export const PdfMaker: React.FC = () => {
                 <div className={styles.dropIcon}>📕</div>
                 <div className={styles.dropTitle}>連番画像・ZIP・フォルダをドラッグ＆ドロップ</div>
                 <div className={styles.dropSub}>JPG, PNG, PSD, TIFF, ZIPに対応 / 自動で自然順ソート ＆ 紙の本と同じ開き方（右開き見開き）でPDFを作成</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.5rem', textAlign: 'center', opacity: 0.85 }}>
+                    💡 <b>提示・閲覧について:</b> 作成されたPDFは電子書籍規格（`R2L / TwoPageRight`）で保存されます。Acrobat ReaderやSideBooks等の電子書籍アプリで開くと完璧な「右開き見開き」で表示されます。（※Chrome/Firefox内蔵の簡易ビューアはブラウザ側の機能制限で左開き表示になる場合があります）
+                </div>
             </div>
 
             {/* 解析中・PDF生成中ステータス */}
